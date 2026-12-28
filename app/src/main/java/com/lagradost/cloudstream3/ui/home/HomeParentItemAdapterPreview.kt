@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3.ui.home
 
+import com.lagradost.cloudstream3.ui.DevOptions
 import android.content.Context
 import android.os.Bundle
 import android.os.Parcelable
@@ -510,6 +511,11 @@ class HomeParentItemAdapterPreview(
         fun bind() = Unit
 
         init {
+            itemView.findViewById<android.view.View>(R.id.home_preview_viewpager_text)?.let {
+                it.layoutParams = it.layoutParams.apply {
+                    height = (DevOptions.get(it.context, "dev_hero") * it.resources.displayMetrics.density).toInt()
+                }
+            }
             previewViewpager.setPageTransformer(HomeScrollTransformer())
 
             previewViewpager.adapter = previewAdapter
