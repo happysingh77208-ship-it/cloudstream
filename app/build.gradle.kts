@@ -145,6 +145,7 @@ android {
     buildTypes {
         release {
             isDebuggable = false
+            if (System.getenv("SIGNING_KEY_ALIAS") == null) signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = false
             isShrinkResources = false
             proguardFiles(
