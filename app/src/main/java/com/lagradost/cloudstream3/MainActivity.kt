@@ -1,5 +1,6 @@
 package com.lagradost.cloudstream3
 
+import com.lagradost.cloudstream3.ui.DevOptions
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Dialog
@@ -1688,6 +1689,12 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         val navController = navHostFragment.navController
 
         navController.addOnDestinationChangedListener { _: NavController, navDestination: NavDestination, bundle: Bundle? ->
+            binding?.apply {
+                navView.post {
+                    DevOptions.setupGlass(glassView, glassSource, navView,
+                        navDestination.id == R.id.navigation_home)
+                }
+            }
             // Intercept search and add a query
             updateNavBar(navDestination)
             if (navDestination.matchDestination(R.id.navigation_search) && !nextSearchQuery.isNullOrBlank()) {
@@ -1717,10 +1724,15 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         val rippleColor = ColorStateList.valueOf(getResourceColor(R.attr.colorPrimary, 0.1f))
 
         binding?.navView?.apply {
+            DevOptions.styleNav(this)
+            setOnItemReselectedListener { item ->
+                if (item.itemId == R.id.navigation_settings) DevOptions.onSettingsTap(this@MainActivity)
+            }
             itemRippleColor = rippleColor
             itemActiveIndicatorColor = rippleColor
             setupWithNavController(navController)
             setOnItemSelectedListener { item ->
+                if (item.itemId == R.id.navigation_settings) DevOptions.onSettingsTap(this@MainActivity)
                 onNavDestinationSelected(
                     item,
                     navController
